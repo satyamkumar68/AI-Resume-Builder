@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { useResume } from '../context/ResumeContext';
 import html2canvas from 'html2canvas';
 import { jsPDF } from 'jspdf';
@@ -37,7 +37,7 @@ const ContactForm = () => {
     return (
         <div className="space-y-8 animate-fade-in pb-4">
             <div className="bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-100 p-5 rounded-2xl shadow-sm text-center">
-                <h4 className="text-sm font-bold text-blue-900 mb-2">Save Time with AI Import ✨</h4>
+                <h4 className="text-sm font-bold text-blue-900 mb-2">Save Time with AI Import âœ¨</h4>
                 <p className="text-xs text-blue-700 mb-4 font-medium">Upload your exported LinkedIn PDF profile to instantly fill out your entire resume.</p>
                 <input type="file" id="linkedin-upload" className="hidden" accept="application/pdf" onChange={handleFileChange} />
                 <button
@@ -164,7 +164,7 @@ const ExperienceForm = () => {
                         className="absolute right-3 top-9 text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-300 disabled:text-slate-300 dark:disabled:text-slate-600 font-medium text-xs flex items-center gap-1 transition-colors bg-white dark:bg-slate-800 p-1 rounded-md shadow-sm border border-indigo-100 dark:border-indigo-900/50"
                         title="Rewrite with AI"
                     >
-                        {enhancingBullet ? '✨ Enhancing...' : '✨ Rewrite with AI'}
+                        {enhancingBullet ? 'âœ¨ Enhancing...' : 'âœ¨ Rewrite with AI'}
                     </button>
 
                     <div className="mt-2">
@@ -173,7 +173,7 @@ const ExperienceForm = () => {
                             {['Spearheaded', 'Engineered', 'Optimized', 'Architected', 'Revamped', 'Orchestrated'].map(verb => (
                                 <button
                                     key={verb}
-                                    onClick={() => setNewExp({ ...newExp, description: newExp.description ? newExp.description.trimEnd() + ` \n• ${verb} ` : `• ${verb} ` })}
+                                    onClick={() => setNewExp({ ...newExp, description: newExp.description ? newExp.description.trimEnd() + ` \nâ€¢ ${verb} ` : `â€¢ ${verb} ` })}
                                     className="text-[10px] bg-slate-100 dark:bg-slate-800 hover:bg-brand-100 hover:text-brand-700 text-slate-600 dark:text-slate-300 px-2 py-0.5 rounded transition-colors font-semibold"
                                 >
                                     +{verb}
@@ -331,7 +331,7 @@ const EducationSkillsForm = () => {
                             resumeData.skills.map(skill => (
                                 <span key={skill} className="bg-brand-50 border border-brand-200 text-brand-700 px-4 py-1.5 rounded-full text-sm font-semibold flex items-center gap-2 shadow-sm group">
                                     {skill}
-                                    <button type="button" onClick={() => removeSkill(skill)} className="text-brand-400 hover:text-red-500 focus:outline-none transition-colors">×</button>
+                                    <button type="button" onClick={() => removeSkill(skill)} className="text-brand-400 hover:text-red-500 focus:outline-none transition-colors">Ã—</button>
                                 </span>
                             ))
                         )}
@@ -343,7 +343,7 @@ const EducationSkillsForm = () => {
                     <div className="flex justify-between items-start mb-4">
                         <div>
                             <h4 className="text-sm font-bold text-brand-800 mb-2 uppercase tracking-wider flex items-center gap-2">
-                                ✨ AI Keyword Optimizer
+                                âœ¨ AI Keyword Optimizer
                             </h4>
                             <p className="text-xs text-brand-600 font-medium max-w-xs block">Paste a job description below, and our NLP engine will suggest missing keywords to boost your ATS score.</p>
                         </div>
@@ -600,8 +600,8 @@ export const ResumePreview = () => {
                 <h1 className={s.name}>{resumeData.contact.fullName || 'YOUR NAME'}</h1>
                 <div className={s.contact}>
                     {resumeData.contact.email && <span>{resumeData.contact.email}</span>}
-                    {resumeData.contact.phone && <span>• {resumeData.contact.phone}</span>}
-                    {resumeData.contact.linkedin && <span>• {resumeData.contact.linkedin}</span>}
+                    {resumeData.contact.phone && <span>â€¢ {resumeData.contact.phone}</span>}
+                    {resumeData.contact.linkedin && <span>â€¢ {resumeData.contact.linkedin}</span>}
                 </div>
             </header>
 
@@ -620,7 +620,7 @@ export const ResumePreview = () => {
                             <div key={exp.id}>
                                 <div className="flex justify-between items-baseline mb-0.5">
                                     <h3 className={s.roleName}>{exp.role}</h3>
-                                    <span className={s.dates}>{exp.startDate} – {exp.endDate}</span>
+                                    <span className={s.dates}>{exp.startDate} â€“ {exp.endDate}</span>
                                 </div>
                                 <div className={s.company}>{exp.company}</div>
                                 <p className={s.textBlock}>{exp.description}</p>
@@ -667,7 +667,7 @@ export const ResumePreview = () => {
             {resumeData.skills.length > 0 && (
                 <section>
                     <h2 className={s.sectionTitle}>Skills</h2>
-                    <p className={s.skills}>{resumeData.skills.join(' • ')}</p>
+                    <p className={s.skills}>{resumeData.skills.join(' â€¢ ')}</p>
                 </section>
             )}
         </div>
@@ -679,6 +679,7 @@ const ResumeBuilder = () => {
     const { saveToCloud, isSaving, lastSaved, resumeData, updateTheme, importFromLinkedIn, importPrebuiltResume } = useResume();
     const [uploading, setUploading] = useState(false);
     const [zoom, setZoom] = useState(100);
+    const [mobileView, setMobileView] = useState('edit'); // 'edit' or 'preview'
 
     const handleDownloadPdf = async () => {
         const element = document.getElementById('resume-preview');
@@ -723,8 +724,8 @@ const ResumeBuilder = () => {
     const TabButton = ({ id, label }) => (
         <button
             onClick={() => setActiveTab(id)}
-            className={`flex-1 py-4 text-xs font-bold uppercase tracking-wide transition-all ${activeTab === id
-                ? 'text-brand-600 border-b-[3px] border-brand-600 bg-white'
+            className={`flex-1 min-w-[80px] py-3 md:py-4 text-[10px] md:text-xs font-bold uppercase tracking-wide transition-all whitespace-nowrap ${activeTab === id
+                ? 'text-brand-600 border-b-[3px] border-brand-600 bg-white dark:bg-slate-950'
                 : 'text-slate-500 hover:text-slate-800 hover:bg-slate-50 border-b-[3px] border-transparent'
                 }`}
         >
@@ -732,116 +733,142 @@ const ResumeBuilder = () => {
         </button>
     );
 
-    return (
-        <div className="flex h-screen bg-slate-50 dark:bg-slate-900 font-sans">
-            <Toaster position="top-right" />
-            {/* Sidebar Tools */}
-            <aside className="w-[420px] bg-white dark:bg-slate-950 border-r border-slate-200 dark:border-slate-800 flex flex-col shadow-[4px_0_24px_-12px_rgba(0,0,0,0.1)] z-10 shrink-0">
-                <div className="p-6 border-b border-slate-100 dark:border-slate-800">
-                    <h2 className="text-xl font-black text-slate-800 dark:text-gray-100 flex items-center gap-2 mb-4">
-                        <PenTool className="text-brand-600" size={24} />
-                        Builder
-                    </h2>
-                    <div className="flex gap-2 relative">
-                        {/* LinkedIn Import */}
-                        <label className={`flex-1 flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-sm font-bold border ${uploading ? 'bg-slate-100 border-slate-200 text-slate-400 cursor-not-allowed dark:bg-slate-800 dark:border-slate-700' : 'bg-[#0077b5]/10 border-[#0077b5]/20 text-[#0077b5] hover:bg-[#0077b5]/20 cursor-pointer'} transition-colors`}>
-                            {uploading ? <div className="w-4 h-4 border-2 border-slate-400 border-t-transparent rounded-full animate-spin"></div> : <Linkedin size={16} />}
-                            {uploading ? 'Importing...' : 'LinkedIn'}
-                            <input type="file" accept=".pdf" className="hidden" onChange={handleLinkedInUpload} disabled={uploading} />
-                        </label>
+    /* â”€â”€â”€ Editor Panel (aside) â”€â”€â”€ */
+    const EditorPanel = () => (
+        <aside className={`w-full md:w-[420px] bg-white dark:bg-slate-950 md:border-r border-slate-200 dark:border-slate-800 flex flex-col md:shadow-[4px_0_24px_-12px_rgba(0,0,0,0.1)] z-10 md:shrink-0 ${mobileView === 'edit' ? 'flex' : 'hidden md:flex'}`}>
+            <div className="p-4 md:p-6 border-b border-slate-100 dark:border-slate-800">
+                <h2 className="text-lg md:text-xl font-black text-slate-800 dark:text-gray-100 flex items-center gap-2 mb-3 md:mb-4">
+                    <PenTool className="text-brand-600" size={20} />
+                    Builder
+                </h2>
+                <div className="flex gap-2 relative">
+                    {/* LinkedIn Import */}
+                    <label className={`flex-1 flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-sm font-bold border ${uploading ? 'bg-slate-100 border-slate-200 text-slate-400 cursor-not-allowed dark:bg-slate-800 dark:border-slate-700' : 'bg-[#0077b5]/10 border-[#0077b5]/20 text-[#0077b5] hover:bg-[#0077b5]/20 cursor-pointer'} transition-colors`}>
+                        {uploading ? <div className="w-4 h-4 border-2 border-slate-400 border-t-transparent rounded-full animate-spin"></div> : <Linkedin size={16} />}
+                        {uploading ? 'Importing...' : 'LinkedIn'}
+                        <input type="file" accept=".pdf" className="hidden" onChange={handleLinkedInUpload} disabled={uploading} />
+                    </label>
 
-                        {/* Prebuilt PDF Import */}
-                        <label className={`flex-1 flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-sm font-bold border ${uploading ? 'bg-slate-100 border-slate-200 text-slate-400 cursor-not-allowed dark:bg-slate-800 dark:border-slate-700' : 'bg-emerald-50 border-emerald-200 text-emerald-700 hover:bg-emerald-100 hover:border-emerald-300 dark:bg-emerald-900/20 dark:border-emerald-800 dark:text-emerald-400 cursor-pointer'} transition-colors`}>
-                            <UploadCloud size={16} />
-                            Prebuilt PDF
-                            <input type="file" accept=".pdf" className="hidden" onChange={async (e) => {
-                                const file = e.target.files[0];
-                                if (!file) return;
-                                if (file.size > 5 * 1024 * 1024) return toast.error('File must be under 5MB');
-                                setUploading(true);
-                                const l_toast = toast.loading('Parsing PDF using AI...');
-                                const success = await importPrebuiltResume(file);
-                                toast.dismiss(l_toast);
-                                setUploading(false);
-                                if (success) toast.success('Imported successfully!');
-                                else toast.error('Failed to parse PDF.');
-                                e.target.value = null;
-                            }} disabled={uploading} />
-                        </label>
-                    </div>
-                </div>
-
-                <div className="flex border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 sticky top-0 z-20 shadow-sm flex-wrap text-center">
-                    <TabButton id="contact" label="1. Profile" />
-                    <TabButton id="experience" label="2. Experience" />
-                    <TabButton id="education" label="3. Education" />
-                    <TabButton id="projects" label="4. Projects" />
-                </div>
-
-                <div className="p-8 overflow-y-auto flex-1 custom-scrollbar">
-                    {activeTab === 'contact' && <ContactForm />}
-                    {activeTab === 'experience' && <ExperienceForm />}
-                    {activeTab === 'education' && <EducationSkillsForm />}
-                    {activeTab === 'projects' && <ProjectsForm />}
-                </div>
-            </aside>
-
-            <div className="flex-1 bg-slate-200 dark:bg-slate-800 overflow-y-auto overflow-x-auto flex flex-col items-center p-8 custom-scrollbar">
-                <div className="w-[210mm] flex justify-between items-center mb-6 sticky top-0 z-20">
-                    <div className="flex items-center gap-3">
-                        <button
-                            onClick={saveToCloud}
-                            disabled={isSaving}
-                            className="bg-slate-800 text-white px-5 py-2.5 rounded-lg font-bold flex items-center gap-2 hover:bg-slate-900 transition-all shadow-md active:scale-95 disabled:bg-slate-500"
-                        >
-                            {isSaving ? 'Saving...' : '💾 Save to Cloud'}
-                        </button>
-                        {lastSaved && (
-                            <span className="text-xs font-semibold text-slate-500">
-                                Last saved: {lastSaved.toLocaleTimeString()}
-                            </span>
-                        )}
-                    </div>
-                    <div className="flex items-center gap-3">
-                        <div className="flex items-center gap-1.5 bg-white border border-slate-200 rounded-lg px-2 py-1.5 shadow-sm mr-2">
-                            <button onClick={() => setZoom(z => Math.max(50, z - 10))} className="text-slate-400 hover:text-brand-600 font-bold px-1.5" disabled={zoom <= 50}>-</button>
-                            <span className="text-xs font-bold text-slate-600 w-9 text-center">{zoom}%</span>
-                            <input type="range" min="50" max="150" value={zoom} onChange={(e) => setZoom(Number(e.target.value))} className="w-16 accent-brand-600 cursor-pointer" />
-                            <button onClick={() => setZoom(z => Math.min(150, z + 10))} className="text-slate-400 hover:text-brand-600 font-bold px-1.5" disabled={zoom >= 150}>+</button>
-                        </div>
-
-                        <label className="text-sm font-bold text-slate-500 uppercase tracking-wide hidden xl:block">Theme:</label>
-                        <select
-                            value={resumeData.theme || 'modern'}
-                            onChange={(e) => updateTheme(e.target.value)}
-                            className="bg-white border text-sm font-bold border-slate-300 text-slate-700 rounded-lg px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-brand-500 shadow-sm cursor-pointer"
-                        >
-                            <option value="modern">Modern</option>
-                            <option value="classic">Classic</option>
-                            <option value="minimal">Minimal</option>
-                            <option value="professional">Professional</option>
-                            <option value="creative">Creative</option>
-                            <option value="elegant">Elegant</option>
-                            <option value="energetic">Energetic</option>
-                            <option value="technical">Technical</option>
-                            <option value="executive">Executive</option>
-                            <option value="startup">Startup</option>
-                        </select>
-                        <button onClick={handleDownloadPdf} className="bg-brand-600 ml-1 text-white px-5 py-2.5 rounded-lg font-bold flex items-center gap-2 hover:bg-brand-700 transition-all shadow-md active:scale-95">
-                            <Download size={18} /> Export PDF
-                        </button>
-                    </div>
-                </div>
-                {/* A4 Paper Container with Zoom */}
-                <div
-                    className="origin-top"
-                    style={{ transform: `scale(${zoom / 100})`, transition: 'transform 0.15s ease-out' }}
-                >
-                    <div className="w-[210mm] min-h-[297mm] shadow-[0_20px_50px_-12px_rgba(0,0,0,0.15)] bg-white shrink-0 mb-12 ring-1 ring-slate-900/5">
-                        <ResumePreview />
-                    </div>
+                    {/* Prebuilt PDF Import */}
+                    <label className={`flex-1 flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-sm font-bold border ${uploading ? 'bg-slate-100 border-slate-200 text-slate-400 cursor-not-allowed dark:bg-slate-800 dark:border-slate-700' : 'bg-emerald-50 border-emerald-200 text-emerald-700 hover:bg-emerald-100 hover:border-emerald-300 dark:bg-emerald-900/20 dark:border-emerald-800 dark:text-emerald-400 cursor-pointer'} transition-colors`}>
+                        <UploadCloud size={16} />
+                        <span className="hidden xs:inline">Prebuilt PDF</span>
+                        <span className="xs:hidden">PDF</span>
+                        <input type="file" accept=".pdf" className="hidden" onChange={async (e) => {
+                            const file = e.target.files[0];
+                            if (!file) return;
+                            if (file.size > 5 * 1024 * 1024) return toast.error('File must be under 5MB');
+                            setUploading(true);
+                            const l_toast = toast.loading('Parsing PDF using AI...');
+                            const success = await importPrebuiltResume(file);
+                            toast.dismiss(l_toast);
+                            setUploading(false);
+                            if (success) toast.success('Imported successfully!');
+                            else toast.error('Failed to parse PDF.');
+                            e.target.value = null;
+                        }} disabled={uploading} />
+                    </label>
                 </div>
             </div>
+
+            <div className="flex border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 sticky top-0 z-20 shadow-sm overflow-x-auto scrollbar-hide text-center">
+                <TabButton id="contact" label="1. Profile" />
+                <TabButton id="experience" label="2. Experience" />
+                <TabButton id="education" label="3. Education" />
+                <TabButton id="projects" label="4. Projects" />
+            </div>
+
+            <div className="p-4 md:p-8 overflow-y-auto flex-1 custom-scrollbar">
+                {activeTab === 'contact' && <ContactForm />}
+                {activeTab === 'experience' && <ExperienceForm />}
+                {activeTab === 'education' && <EducationSkillsForm />}
+                {activeTab === 'projects' && <ProjectsForm />}
+            </div>
+        </aside>
+    );
+
+    /* â”€â”€â”€ Preview Panel â”€â”€â”€ */
+    const PreviewPanel = () => (
+        <div className={`flex-1 bg-slate-200 dark:bg-slate-800 overflow-y-auto overflow-x-auto flex flex-col items-center p-4 md:p-8 custom-scrollbar ${mobileView === 'preview' ? 'flex' : 'hidden md:flex'}`}>
+            {/* Toolbar */}
+            <div className="w-full max-w-[210mm] flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-4 md:mb-6 sticky top-0 z-20">
+                <div className="flex items-center gap-2 md:gap-3 w-full sm:w-auto">
+                    <button
+                        onClick={saveToCloud}
+                        disabled={isSaving}
+                        className="bg-slate-800 text-white px-3 md:px-5 py-2 md:py-2.5 rounded-lg font-bold flex items-center gap-2 hover:bg-slate-900 transition-all shadow-md active:scale-95 disabled:bg-slate-500 text-sm"
+                    >
+                        {isSaving ? 'Saving...' : <><span className="hidden sm:inline">ðŸ’¾ Save to Cloud</span><span className="sm:hidden">ðŸ’¾ Save</span></>}
+                    </button>
+                    {lastSaved && (
+                        <span className="text-[10px] md:text-xs font-semibold text-slate-500 hidden sm:inline">
+                            Last saved: {lastSaved.toLocaleTimeString()}
+                        </span>
+                    )}
+                </div>
+                <div className="flex items-center gap-2 md:gap-3 w-full sm:w-auto justify-between sm:justify-end">
+                    {/* Zoom control â€” hidden on mobile */}
+                    <div className="hidden lg:flex items-center gap-1.5 bg-white border border-slate-200 rounded-lg px-2 py-1.5 shadow-sm mr-2">
+                        <button onClick={() => setZoom(z => Math.max(50, z - 10))} className="text-slate-400 hover:text-brand-600 font-bold px-1.5" disabled={zoom <= 50}>-</button>
+                        <span className="text-xs font-bold text-slate-600 w-9 text-center">{zoom}%</span>
+                        <input type="range" min="50" max="150" value={zoom} onChange={(e) => setZoom(Number(e.target.value))} className="w-16 accent-brand-600 cursor-pointer" />
+                        <button onClick={() => setZoom(z => Math.min(150, z + 10))} className="text-slate-400 hover:text-brand-600 font-bold px-1.5" disabled={zoom >= 150}>+</button>
+                    </div>
+
+                    <label className="text-sm font-bold text-slate-500 uppercase tracking-wide hidden xl:block">Theme:</label>
+                    <select
+                        value={resumeData.theme || 'modern'}
+                        onChange={(e) => updateTheme(e.target.value)}
+                        className="bg-white border text-sm font-bold border-slate-300 text-slate-700 rounded-lg px-2 md:px-3 py-2 md:py-2.5 focus:outline-none focus:ring-2 focus:ring-brand-500 shadow-sm cursor-pointer flex-1 sm:flex-none max-w-[140px]"
+                    >
+                        <option value="modern">Modern</option>
+                        <option value="classic">Classic</option>
+                        <option value="minimal">Minimal</option>
+                        <option value="professional">Professional</option>
+                        <option value="creative">Creative</option>
+                        <option value="elegant">Elegant</option>
+                        <option value="energetic">Energetic</option>
+                        <option value="technical">Technical</option>
+                        <option value="executive">Executive</option>
+                        <option value="startup">Startup</option>
+                    </select>
+                    <button onClick={handleDownloadPdf} className="bg-brand-600 text-white px-3 md:px-5 py-2 md:py-2.5 rounded-lg font-bold flex items-center gap-2 hover:bg-brand-700 transition-all shadow-md active:scale-95 text-sm whitespace-nowrap">
+                        <Download size={16} />
+                        <span className="hidden sm:inline">Export PDF</span>
+                    </button>
+                </div>
+            </div>
+            {/* A4 Paper Container with Zoom */}
+            <div
+                className="origin-top"
+                style={{ transform: `scale(${zoom / 100})`, transition: 'transform 0.15s ease-out' }}
+            >
+                <div className="w-[210mm] min-h-[297mm] shadow-[0_20px_50px_-12px_rgba(0,0,0,0.15)] bg-white shrink-0 mb-12 ring-1 ring-slate-900/5">
+                    <ResumePreview />
+                </div>
+            </div>
+        </div>
+    );
+
+    return (
+        <div className="flex flex-col md:flex-row h-[calc(100vh-52px)] md:h-screen bg-slate-50 dark:bg-slate-900 font-sans relative">
+            <Toaster position="top-right" />
+
+            <EditorPanel />
+            <PreviewPanel />
+
+            {/* Mobile View Toggle FAB */}
+            <button
+                onClick={() => setMobileView(mobileView === 'edit' ? 'preview' : 'edit')}
+                className="md:hidden fixed bottom-20 right-4 z-50 bg-brand-600 text-white w-14 h-14 rounded-full shadow-lg shadow-brand-600/30 flex items-center justify-center active:scale-95 transition-transform"
+                title={mobileView === 'edit' ? 'Preview Resume' : 'Edit Resume'}
+            >
+                {mobileView === 'edit' ? (
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                ) : (
+                    <PenTool size={22} />
+                )}
+            </button>
 
             <style>{`
                 .custom-scrollbar::-webkit-scrollbar { width: 8px; height: 8px; }
@@ -853,3 +880,4 @@ const ResumeBuilder = () => {
 };
 
 export default ResumeBuilder;
+

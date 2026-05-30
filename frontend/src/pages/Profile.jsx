@@ -79,19 +79,19 @@ const Profile = () => {
     const labelClass = "block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2";
 
     return (
-        <div className="p-8 max-w-4xl mx-auto min-h-full font-sans">
+        <div className="p-4 md:p-8 max-w-4xl mx-auto min-h-full font-sans">
             <header className="mb-10">
-                <h1 className="text-3xl font-black text-slate-800 dark:text-white flex items-center gap-3">
+                <h1 className="text-2xl md:text-3xl font-black text-slate-800 dark:text-white flex items-center gap-3">
                     <User className="text-brand-600 dark:text-brand-400" size={32} />
                     My Profile
                 </h1>
                 <p className="text-slate-500 dark:text-slate-400 mt-2 font-medium">Manage your personal information and account settings.</p>
             </header>
 
-            <div className="bg-white dark:bg-slate-950 p-8 rounded-3xl shadow-soft border border-slate-100 dark:border-slate-800">
+            <div className="bg-white dark:bg-slate-950 p-4 md:p-8 rounded-3xl shadow-soft border border-slate-100 dark:border-slate-800">
 
                 {/* Avatar Section */}
-                <div className="flex items-center gap-6 mb-10 pb-10 border-b border-slate-100 dark:border-slate-800">
+                <div className="flex items-center gap-4 md:gap-6 mb-6 md:mb-10 pb-6 md:pb-10 border-b border-slate-100 dark:border-slate-800">
                     <div className="w-24 h-24 rounded-full bg-brand-100 dark:bg-brand-900/40 text-brand-600 dark:text-brand-400 flex items-center justify-center overflow-hidden border-4 border-white dark:border-slate-950 shadow-md flex-shrink-0">
                         {formData.profilePhoto ? (
                             <img src={formData.profilePhoto} alt="Profile" className="w-full h-full object-cover" />
@@ -268,7 +268,7 @@ const Profile = () => {
                         </div>
 
                         {formData.leaderboardOptIn && (
-                            <div className="mt-6 p-4 bg-brand-50 dark:bg-brand-900/10 border border-brand-100 dark:border-brand-800/50 rounded-xl flex items-center justify-between">
+                            <div className="mt-6 p-4 bg-brand-50 dark:bg-brand-900/10 border border-brand-100 dark:border-brand-800/50 rounded-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
                                 <div>
                                     <h4 className="text-sm font-bold text-brand-900 dark:text-brand-100">Your Public URL</h4>
                                     <p className="text-xs text-brand-700 dark:text-brand-300 font-medium mt-1">Share your AI-verified rank and portfolio with recruiters.</p>
@@ -340,12 +340,12 @@ const Profile = () => {
                         {(formData.storedResumes && formData.storedResumes.length > 0) ? (
                             <ul className="space-y-3">
                                 {formData.storedResumes.map((resume, idx) => (
-                                    <li key={idx} className="flex items-center justify-between p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 hover:border-brand-300 transition-colors">
+                                    <li key={idx} className="flex flex-col xs:flex-row items-start xs:items-center justify-between gap-3 xs:gap-2 p-3 md:p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 hover:border-brand-300 transition-colors">
                                         <div className="flex items-center gap-3 truncate">
                                             <div className="w-10 h-10 rounded-lg bg-red-100 text-red-600 dark:bg-red-900/30 dark:text-red-400 flex items-center justify-center font-bold text-xs uppercase shadow-sm">
                                                 PDF
                                             </div>
-                                            <span className="font-bold text-slate-700 dark:text-slate-300 truncate max-w-[200px] md:max-w-xs">{resume.title}</span>
+                                            <span className="font-bold text-slate-700 dark:text-slate-300 truncate max-w-[120px] xs:max-w-[200px] md:max-w-xs">{resume.title}</span>
                                         </div>
                                         <div className="flex gap-2">
                                             <a

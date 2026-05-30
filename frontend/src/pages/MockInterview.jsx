@@ -240,7 +240,7 @@ const MockInterview = () => {
     };
 
     const renderSetup = () => (
-        <div className="max-w-3xl mx-auto mt-10 p-8 bg-white dark:bg-slate-900 border-0 rounded-2xl shadow-soft">
+        <div className="max-w-3xl mx-auto mt-4 p-4 md:mt-10 md:p-8 bg-white dark:bg-slate-900 border-0 rounded-2xl shadow-soft">
             <div className="text-center mb-8">
                 <div className="w-16 h-16 bg-brand-100 dark:bg-brand-900/40 text-brand-600 dark:text-brand-400 rounded-full flex items-center justify-center mx-auto mb-4">
                     <Bot size={32} />
@@ -379,9 +379,9 @@ const MockInterview = () => {
     };
 
     const renderInterview = () => (
-        <div className="max-w-4xl mx-auto mt-6 flex flex-col h-[85vh] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-soft overflow-hidden">
+        <div className="max-w-4xl mx-auto mt-4 md:mt-6 flex flex-col h-[calc(100vh-8rem)] md:h-[85vh] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-soft overflow-hidden">
             {/* Header */}
-            <div className="bg-brand-600 text-white p-4 flex justify-between items-center shadow-md z-10 transition-colors">
+            <div className="bg-brand-600 text-white p-3 md:p-4 flex flex-wrap justify-between items-center gap-2 shadow-md z-10 transition-colors">
                 <div className="flex items-center gap-3">
                     <div className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
                         <Bot size={24} />
@@ -391,7 +391,7 @@ const MockInterview = () => {
                         <p className="text-xs text-brand-100 font-medium">Question {currentIndex + 1} of {questions.length}</p>
                     </div>
                 </div>
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-2 md:gap-3 flex-wrap">
                     {stressMode && (
                         <div className={`text-sm font-bold px-4 py-1.5 rounded-full shadow-inner flex items-center gap-2 ${timeLeft <= 15 ? 'bg-red-500 text-white animate-pulse' : 'bg-orange-500 text-white'}`}>
                             <Timer size={16} /> 00:{timeLeft.toString().padStart(2, '0')}
@@ -478,7 +478,7 @@ const MockInterview = () => {
                     <button
                         onClick={toggleListen}
                         disabled={loading}
-                        className={`absolute right-[80px] top-2 p-3 rounded-full transition-all shadow-sm ${isListening ? 'bg-red-100 text-red-600 animate-pulse border border-red-200' : 'bg-white text-gray-400 hover:bg-gray-100 hover:text-gray-600 border border-slate-200'}`}
+                        className={`absolute right-[60px] md:right-[80px] top-2 p-2 md:p-3 rounded-full transition-all shadow-sm ${isListening ? 'bg-red-100 text-red-600 animate-pulse border border-red-200' : 'bg-white text-gray-400 hover:bg-gray-100 hover:text-gray-600 border border-slate-200'}`}
                         title={isListening ? "Stop Listening" : "Start Voice Answer"}
                     >
                         {isListening ? <Mic size={20} /> : <MicOff size={20} />}
@@ -516,7 +516,7 @@ const MockInterview = () => {
         };
 
         return (
-            <div className="max-w-5xl mx-auto mt-8 p-8 font-sans">
+            <div className="max-w-5xl mx-auto mt-4 p-4 md:mt-8 md:p-8 font-sans">
 
                 <div className="flex justify-end mb-4">
                     <button onClick={handleExportPDF} className="bg-brand-600 text-white font-bold py-2 px-4 rounded-xl flex items-center gap-2 hover:bg-brand-700 shadow-sm transition-all active:scale-95 text-sm">

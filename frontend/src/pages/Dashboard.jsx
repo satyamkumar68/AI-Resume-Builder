@@ -116,19 +116,19 @@ const Dashboard = () => {
     }
 
     return (
-        <div className="p-8 max-w-7xl mx-auto space-y-8 font-sans">
+        <div className="p-4 md:p-8 max-w-7xl mx-auto space-y-6 md:space-y-8 font-sans">
             <Toaster position="top-right" />
-            <header className="flex justify-between items-end flex-wrap gap-4">
+            <header className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4">
                 <div>
                     <h1 className="text-3xl font-bold text-gray-900 dark:text-white">Welcome back, {firstName}! 👋</h1>
                     <p className="text-gray-600 dark:text-gray-400 mt-1">Here is your career preparation overview for this week.</p>
                 </div>
-                <div className="flex gap-3">
+                <div className="flex gap-3 w-full sm:w-auto">
                     <label
-                        className={`bg-white dark:bg-slate-800 text-brand-600 dark:text-brand-400 border border-brand-200 dark:border-slate-700 hover:border-brand-400 dark:hover:border-brand-500 px-5 py-2.5 rounded-xl font-bold transition-all shadow-sm hover:shadow-md flex items-center gap-2 cursor-pointer ${uploading ? 'opacity-70 pointer-events-none' : ''}`}
+                        className={`flex-1 sm:flex-none bg-white dark:bg-slate-800 text-brand-600 dark:text-brand-400 border border-brand-200 dark:border-slate-700 hover:border-brand-400 dark:hover:border-brand-500 px-4 sm:px-5 py-2.5 rounded-xl font-bold transition-all shadow-sm hover:shadow-md flex items-center justify-center gap-2 cursor-pointer text-sm sm:text-base ${uploading ? 'opacity-70 pointer-events-none' : ''}`}
                     >
                         <UploadCloud size={18} />
-                        {uploading ? 'Importing...' : 'Import LinkedIn PDF'}
+                        {uploading ? 'Importing...' : <><span className="hidden xs:inline">Import LinkedIn PDF</span><span className="xs:hidden">Import</span></>}
                         <input
                             type="file"
                             accept=".pdf"
@@ -140,9 +140,9 @@ const Dashboard = () => {
                     <MotionLink
                         to="/builder"
                         onClick={() => createNewResume()}
-                        whileHover={{ scale: 1.05 }}
+                        whileHover={{ scale: 1.02 }}
                         whileTap={{ scale: 0.95 }}
-                        className="bg-brand-600 hover:bg-brand-700 text-white px-6 py-2.5 rounded-xl font-bold transition-all shadow-glow hover:shadow-lg flex items-center"
+                        className="flex-1 sm:flex-none bg-brand-600 hover:bg-brand-700 text-white px-4 sm:px-6 py-2.5 rounded-xl font-bold transition-all shadow-glow hover:shadow-lg flex items-center justify-center text-sm sm:text-base"
                     >
                         New Resume
                     </MotionLink>
@@ -150,7 +150,7 @@ const Dashboard = () => {
             </header>
 
             {/* Top Stats */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
                 <StatCard
                     title="Mock Interviews Taken"
                     value={dashboardData?.topStats?.interviews || "0"}
@@ -175,7 +175,7 @@ const Dashboard = () => {
                 />
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 md:gap-8">
 
                 {/* Main Engagement Chart */}
                 <div className="lg:col-span-2 bg-white dark:bg-slate-950 p-6 rounded-2xl shadow-soft border border-slate-100 dark:border-slate-800 transition-all hover:shadow-soft-lg">

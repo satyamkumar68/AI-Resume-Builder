@@ -48,23 +48,23 @@ const Leaderboard = () => {
     };
 
     return (
-        <div className="p-8 max-w-6xl mx-auto h-full flex flex-col font-sans">
+        <div className="p-4 md:p-8 max-w-6xl mx-auto h-full flex flex-col font-sans">
             <header className="mb-10 text-center">
-                <h1 className="text-4xl font-black text-slate-800 dark:text-white flex items-center justify-center gap-3 mb-3">
+                <h1 className="text-2xl md:text-4xl font-black text-slate-800 dark:text-white flex items-center justify-center gap-3 mb-2 md:mb-3">
                     <TrendingUp className="text-brand-600" size={36} />
                     Global Leaderboard
                 </h1>
-                <p className="text-slate-500 dark:text-slate-400 font-medium max-w-2xl mx-auto">
+                <p className="text-slate-500 dark:text-slate-400 font-medium max-w-2xl mx-auto text-sm md:text-base">
                     See how your resume stacks up against industry benchmarks. Scores are generated fairly using our deterministic AI extraction engine. Opt-in via your Profile settings to appear here.
                 </p>
             </header>
 
-            <div className="flex flex-wrap justify-center gap-2 mb-8">
+            <div className="flex gap-2 justify-start md:justify-center mb-6 md:mb-8 overflow-x-auto scrollbar-hide pb-1">
                 {categories.map(cat => (
                     <button
                         key={cat}
                         onClick={() => setCategory(cat)}
-                        className={`px-4 py-2 rounded-full text-sm font-bold transition-all shadow-sm ${category === cat
+                        className={`px-3 md:px-4 py-2 rounded-full text-xs md:text-sm font-bold transition-all shadow-sm whitespace-nowrap ${category === cat
                             ? 'bg-brand-600 text-white border border-brand-600 shadow-md'
                             : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 hover:border-slate-300 dark:bg-slate-900 dark:border-slate-800 dark:text-slate-300'
                             }`}
@@ -75,12 +75,12 @@ const Leaderboard = () => {
             </div>
 
             <div className="bg-white dark:bg-slate-900 rounded-3xl shadow-soft border border-slate-200 dark:border-slate-800 overflow-hidden flex-1 flex flex-col">
-                <div className="bg-slate-50 dark:bg-slate-950 p-4 border-b border-slate-200 dark:border-slate-800 grid grid-cols-12 gap-4 font-bold text-xs uppercase tracking-wider text-slate-500">
-                    <div className="col-span-2 md:col-span-1 text-center">Rank</div>
-                    <div className="col-span-5 md:col-span-4">Candidate</div>
-                    <div className="col-span-5 md:col-span-3">Track</div>
-                    <div className="hidden md:block md:col-span-2 text-center">Tier</div>
-                    <div className="hidden md:block md:col-span-2 text-right pr-4">Score</div>
+                <div className="bg-slate-50 dark:bg-slate-950 p-3 md:p-4 border-b border-slate-200 dark:border-slate-800 hidden md:grid grid-cols-12 gap-4 font-bold text-xs uppercase tracking-wider text-slate-500">
+                    <div className="col-span-1 text-center">Rank</div>
+                    <div className="col-span-4">Candidate</div>
+                    <div className="col-span-3">Track</div>
+                    <div className="col-span-2 text-center">Tier</div>
+                    <div className="col-span-2 text-right pr-4">Score</div>
                 </div>
 
                 <div className="overflow-y-auto flex-1 p-2">
@@ -98,34 +98,60 @@ const Leaderboard = () => {
                                     initial={{ opacity: 0, y: 10 }}
                                     animate={{ opacity: 1, y: 0 }}
                                     transition={{ duration: 0.3, delay: index * 0.05 }}
-                                    whileHover={{ scale: 1.01, backgroundColor: 'var(--tw-colors-slate-50)' }}
-                                    className="grid grid-cols-12 gap-4 items-center p-3 rounded-2xl dark:hover:bg-slate-800/50 transition-colors border border-transparent hover:border-slate-100 dark:hover:border-slate-800"
+                                    whileHover={{ scale: 1.01 }}
                                 >
-                                    <div className="col-span-2 md:col-span-1 flex justify-center">
-                                        {getRankIcon(index)}
+                                    {/* Desktop grid row */}
+                                    <div className="hidden md:grid grid-cols-12 gap-4 items-center p-3 rounded-2xl hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors border border-transparent hover:border-slate-100 dark:hover:border-slate-800">
+                                        <div className="col-span-1 flex justify-center">
+                                            {getRankIcon(index)}
+                                        </div>
+                                        <div className="col-span-4 flex items-center gap-3">
+                                            <div className="w-10 h-10 rounded-full bg-brand-100 dark:bg-brand-900 text-brand-600 flex items-center justify-center font-bold text-sm shrink-0 overflow-hidden border border-brand-200">
+                                                {leader.profilePhoto ? (
+                                                    <img src={leader.profilePhoto} alt={leader.name} className="w-full h-full object-cover" />
+                                                ) : (
+                                                    leader.name.charAt(0).toUpperCase()
+                                                )}
+                                            </div>
+                                            <div className="font-bold text-slate-800 dark:text-slate-100 truncate">
+                                                {leader.name}
+                                            </div>
+                                        </div>
+                                        <div className="col-span-3 text-sm text-slate-500 dark:text-slate-400 font-medium">
+                                            {leader.categoryTrack}
+                                        </div>
+                                        <div className="col-span-2 flex justify-center">
+                                            <span className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-widest border ${getTierColor(leader.tier)}`}>
+                                                {leader.tier}
+                                            </span>
+                                        </div>
+                                        <div className="col-span-2 text-right pr-4 font-black text-brand-600 text-lg">
+                                            {leader.globalRankScore}
+                                        </div>
                                     </div>
-                                    <div className="col-span-5 md:col-span-4 flex items-center gap-3">
-                                        <div className="w-10 h-10 rounded-full bg-brand-100 dark:bg-brand-900 text-brand-600 flex items-center justify-center font-bold text-sm shrink-0 overflow-hidden border border-brand-200">
+
+                                    {/* Mobile card row */}
+                                    <div className="md:hidden flex items-center gap-3 p-3 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+                                        <div className="shrink-0 w-8 flex justify-center">
+                                            {getRankIcon(index)}
+                                        </div>
+                                        <div className="w-9 h-9 rounded-full bg-brand-100 dark:bg-brand-900 text-brand-600 flex items-center justify-center font-bold text-xs shrink-0 overflow-hidden border border-brand-200">
                                             {leader.profilePhoto ? (
                                                 <img src={leader.profilePhoto} alt={leader.name} className="w-full h-full object-cover" />
                                             ) : (
                                                 leader.name.charAt(0).toUpperCase()
                                             )}
                                         </div>
-                                        <div className="font-bold text-slate-800 dark:text-slate-100 truncate">
-                                            {leader.name}
+                                        <div className="flex-1 min-w-0">
+                                            <div className="font-bold text-slate-800 dark:text-slate-100 text-sm truncate">{leader.name}</div>
+                                            <div className="text-[11px] text-slate-500 dark:text-slate-400 font-medium truncate">{leader.categoryTrack}</div>
                                         </div>
-                                    </div>
-                                    <div className="col-span-5 md:col-span-3 text-sm text-slate-500 dark:text-slate-400 font-medium">
-                                        {leader.categoryTrack}
-                                    </div>
-                                    <div className="hidden md:flex md:col-span-2 justify-center">
-                                        <span className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-widest border ${getTierColor(leader.tier)}`}>
-                                            {leader.tier}
-                                        </span>
-                                    </div>
-                                    <div className="hidden md:block md:col-span-2 text-right pr-4 font-black text-brand-600 text-lg">
-                                        {leader.globalRankScore}
+                                        <div className="shrink-0 flex flex-col items-end gap-1">
+                                            <span className="font-black text-brand-600 text-base">{leader.globalRankScore}</span>
+                                            <span className={`px-2 py-0.5 rounded text-[10px] font-black uppercase tracking-widest border ${getTierColor(leader.tier)}`}>
+                                                {leader.tier}
+                                            </span>
+                                        </div>
                                     </div>
                                 </motion.div>
                             ))}

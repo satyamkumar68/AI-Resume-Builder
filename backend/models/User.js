@@ -56,7 +56,15 @@ const userSchema = new mongoose.Schema({
     storedResumes: [{
         title: { type: String, required: true },
         url: { type: String, required: true }
-    }]
+    }],
+    resetOtp: {
+        type: String,
+        default: null,
+    },
+    resetOtpExpires: {
+        type: Date,
+        default: null,
+    },
 }, { timestamps: true });
 
 // Hash password before saving

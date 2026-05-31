@@ -1,6 +1,9 @@
 const User = require('../models/User');
 const jwt = require('jsonwebtoken');
+const bcrypt = require('bcryptjs');
+const crypto = require('crypto');
 const { useCloudinary } = require('../utils/upload');
+const { sendOtpEmail } = require('../utils/emailService');
 
 // Generate JWT
 const generateToken = (id) => {
@@ -239,6 +242,91 @@ const deleteProfileResume = async (req, res) => {
     }
 };
 
+// @desc    Send password reset OTP
+// @route   POST /api/auth/forgot-password
+// @access  Public
+const forgotPassword = async (req, res) => {
+    const { email } = req.body;
+
+    if (!email || typeof email !== 'string') {
+        return res.status(400).json({ message: 'Please provide a valid email address' });
+    }
+
+    try {
+        const user = await User.findOne({ email: email.toLowerCase().trim() });
+
+        // Always return success to prevent email enumeration
+        if (!user) {
+            return res.json({ message: 'If an account with that email exists, an OTP has been sent.' });
+        }
+
+        // Generate 6-digit OTP
+        const otp = crypto.randomInt(100000, 999999).toString();
+
+        // Hash the OTP before storing
+        const salt = await bcrypt.genSalt(10);
+        user.resetOtp = await bcrypt.hash(otp, salt);
+        user.resetOtpExpires = new Date(Date.now() + 10 * 60 * 1000); // 10 minutes
+        await user.save();
+
+        // Send OTP email
+        await sendOtpEmail(user.email, otp);
+
+        res.json({ message: 'If an account with that email exists, an OTP has been sent.' });
+    } catch (error) {
+        console.error('Forgot Password Error:', error);
+        res.status(500).json({ message: 'Failed to process request. Please try again later.' });
+    }
+};
+
+// @desc    Reset password using OTP
+// @route   POST /api/auth/reset-password
+// @access  Public
+const resetPassword = async (req, res) => {
+    const { email, otp, newPassword } = req.body;
+
+    if (!email || !otp || !newPassword) {
+        return res.status(400).json({ message: 'Please provide email, OTP, and new password' });
+    }
+
+    if (newPassword.length < 6) {
+        return res.status(400).json({ message: 'New password must be at least 6 characters' });
+    }
+
+    try {
+        const user = await User.findOne({ email: email.toLowerCase().trim() });
+
+        if (!user || !user.resetOtp || !user.resetOtpExpires) {
+            return res.status(400).json({ message: 'Invalid or expired OTP. Please request a new one.' });
+        }
+
+        // Check if OTP has expired
+        if (new Date() > user.resetOtpExpires) {
+            user.resetOtp = null;
+            user.resetOtpExpires = null;
+            await user.save();
+            return res.status(400).json({ message: 'OTP has expired. Please request a new one.' });
+        }
+
+        // Verify OTP
+        const isOtpValid = await bcrypt.compare(otp, user.resetOtp);
+        if (!isOtpValid) {
+            return res.status(400).json({ message: 'Invalid OTP. Please check and try again.' });
+        }
+
+        // Reset password (pre-save hook will hash it)
+        user.password = newPassword;
+        user.resetOtp = null;
+        user.resetOtpExpires = null;
+        await user.save();
+
+        res.json({ message: 'Password has been reset successfully. You can now log in.' });
+    } catch (error) {
+        console.error('Reset Password Error:', error);
+        res.status(500).json({ message: 'Failed to reset password. Please try again later.' });
+    }
+};
+
 module.exports = {
     registerUser,
     loginUser,
@@ -246,4 +334,6 @@ module.exports = {
     updateUserProfile,
     uploadProfileResume,
     deleteProfileResume,
+    forgotPassword,
+    resetPassword,
 };

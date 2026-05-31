@@ -117,7 +117,7 @@ const JobTracker = () => {
         <div className="p-4 md:p-8 max-w-[1600px] mx-auto h-full flex flex-col font-sans">
             <header className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4 mb-6 md:mb-8 shrink-0">
                 <div>
-                    <h1 className="text-2xl md:text-3xl font-black text-slate-800 dark:text-gray-100 flex items-center gap-3">
+                    <h1 className="text-2xl md:text-3xl font-black text-slate-800 dark:text-slate-100 flex items-center gap-3">
                         <Briefcase className="text-brand-600 dark:text-brand-400" size={28} />
                         Job Tracker
                     </h1>
@@ -218,7 +218,7 @@ const JobTracker = () => {
                         {COLUMNS.map(col => (
                             <div
                                 key={col.id}
-                                className={`min-w-[320px] w-[320px] flex flex-col rounded-2xl border ${col.border} ${col.color} p-4 transition-colors`}
+                                className={`min-w-[320px] w-[320px] flex flex-col rounded-2xl border ${col.border} ${col.color} p-4 transition-all duration-200 hover:border-brand-400 dark:hover:border-brand-500`}
                                 onDragOver={handleDragOver}
                                 onDrop={(e) => handleDrop(e, col.id)}
                             >
@@ -235,10 +235,10 @@ const JobTracker = () => {
                                             key={job._id}
                                             draggable
                                             onDragStart={(e) => handleDragStart(e, job._id)}
-                                            className="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-all cursor-grab active:cursor-grabbing group"
+                                            className="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-all duration-200 cursor-grab active:cursor-grabbing active:shadow-lg active:scale-[0.98] group"
                                         >
                                             <div className="flex justify-between items-start mb-2">
-                                                <h4 className="font-bold text-slate-800 dark:text-gray-100 text-[15px] leading-tight group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">
+                                                <h4 className="font-bold text-slate-800 dark:text-slate-100 text-[15px] leading-tight group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">
                                                     {job.role}
                                                 </h4>
                                                 <button
@@ -272,7 +272,7 @@ const JobTracker = () => {
                                         </div>
                                     ))}
                                     {filterJobsByStatus(col.id).length === 0 && (
-                                        <div className="border-2 border-dashed border-slate-300 dark:border-slate-600 rounded-xl h-24 flex items-center justify-center text-slate-400 dark:text-slate-500 font-bold text-xs p-4 text-center">
+                                        <div className="border-2 border-dashed border-slate-300 dark:border-slate-600 rounded-xl h-24 flex items-center justify-center text-slate-400 dark:text-slate-500 font-bold text-xs p-4 text-center transition-colors hover:border-brand-400 dark:hover:border-brand-500 hover:text-brand-500">
                                             Drop a job here
                                         </div>
                                     )}
@@ -287,7 +287,7 @@ const JobTracker = () => {
                 <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center z-50 p-4 animate-fade-in">
                     <div className="bg-white dark:bg-slate-900 rounded-2xl w-full max-w-md shadow-2xl overflow-hidden animate-slide-up">
                         <div className="p-6 border-b border-slate-100 dark:border-slate-800 flex justify-between items-center bg-slate-50 dark:bg-slate-800">
-                            <h2 className="text-xl font-black text-slate-800 dark:text-gray-100">Add New Job</h2>
+                            <h2 className="text-xl font-black text-slate-800 dark:text-slate-100">Add New Job</h2>
                             <button onClick={() => setShowModal(false)} className="text-slate-400 hover:text-slate-700 dark:hover:text-slate-200">✕</button>
                         </div>
                         <form onSubmit={handleAddJob} className="p-6 space-y-4">
@@ -325,12 +325,7 @@ const JobTracker = () => {
                 </div>
             )}
 
-            <style>{`
-                .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
-                .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
-                .custom-scrollbar::-webkit-scrollbar-thumb { background-color: #cbd5e1; border-radius: 10px; }
-                .custom-scrollbar::-webkit-scrollbar-thumb:hover { background-color: #94a3b8; }
-            `}</style>
+            {/* UI ENHANCEMENT — inline scrollbar styles removed, now in global index.css as .custom-scrollbar */}
         </div>
     );
 };

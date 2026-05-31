@@ -1,4 +1,4 @@
-﻿import React, { useState } from 'react';
+import React, { useState } from 'react';
 import { useResume } from '../context/ResumeContext';
 import html2canvas from 'html2canvas';
 import { jsPDF } from 'jspdf';
@@ -120,9 +120,9 @@ const ExperienceForm = () => {
             {resumeData.experience.length > 0 && (
                 <div className="space-y-4 mb-8">
                     {resumeData.experience.map(exp => (
-                        <div key={exp.id} className="border border-slate-200 p-5 rounded-2xl bg-slate-50 flex justify-between items-start shadow-soft transition-all hover:shadow-soft-lg">
+                        <div key={exp.id} className="border border-slate-200 dark:border-slate-700 p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 flex justify-between items-start shadow-soft transition-all duration-200 hover:shadow-soft-lg hover:-translate-y-0.5">
                             <div>
-                                <h4 className="font-bold text-slate-800 text-lg">{exp.role}</h4>
+                                <h4 className="font-bold text-slate-800 dark:text-slate-100 text-lg">{exp.role}</h4>
                                 <p className="text-sm font-medium text-brand-600 mb-1">{exp.company}</p>
                                 <p className="text-xs text-slate-500 uppercase font-semibold tracking-wider">{exp.startDate} - {exp.endDate}</p>
                             </div>
@@ -272,9 +272,9 @@ const EducationSkillsForm = () => {
                 {resumeData.education.length > 0 && (
                     <div className="space-y-4 mb-8">
                         {resumeData.education.map(edu => (
-                            <div key={edu.id} className="border border-slate-200 p-5 rounded-2xl bg-slate-50 flex justify-between items-start shadow-soft transition-all hover:shadow-soft-lg">
+                            <div key={edu.id} className="border border-slate-200 dark:border-slate-700 p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 flex justify-between items-start shadow-soft transition-all duration-200 hover:shadow-soft-lg hover:-translate-y-0.5">
                                 <div>
-                                    <h4 className="font-bold text-slate-800 text-lg">{edu.degree}</h4>
+                                    <h4 className="font-bold text-slate-800 dark:text-slate-100 text-lg">{edu.degree}</h4>
                                     <p className="text-sm font-medium text-brand-600 mb-1">{edu.institution}</p>
                                     <p className="text-xs text-slate-500 uppercase font-semibold tracking-wider">Class of {edu.year}</p>
                                 </div>
@@ -870,11 +870,7 @@ const ResumeBuilder = () => {
                 )}
             </button>
 
-            <style>{`
-                .custom-scrollbar::-webkit-scrollbar { width: 8px; height: 8px; }
-                .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
-                .custom-scrollbar::-webkit-scrollbar-thumb { background-color: #cbd5e1; border-radius: 20px; }
-            `}</style>
+            {/* UI ENHANCEMENT — inline scrollbar styles removed, now in global index.css as .custom-scrollbar */}
         </div>
     );
 };

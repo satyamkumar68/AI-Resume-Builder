@@ -92,7 +92,8 @@ const Profile = () => {
 
                 {/* Avatar Section */}
                 <div className="flex items-center gap-4 md:gap-6 mb-6 md:mb-10 pb-6 md:pb-10 border-b border-slate-100 dark:border-slate-800">
-                    <div className="w-24 h-24 rounded-full bg-brand-100 dark:bg-brand-900/40 text-brand-600 dark:text-brand-400 flex items-center justify-center overflow-hidden border-4 border-white dark:border-slate-950 shadow-md flex-shrink-0">
+                    {/* UI ENHANCEMENT — improved avatar ring with brand accent */}
+                    <div className="w-24 h-24 rounded-full bg-brand-100 dark:bg-brand-900/40 text-brand-600 dark:text-brand-400 flex items-center justify-center overflow-hidden border-4 border-white dark:border-slate-800 shadow-md ring-2 ring-brand-100 dark:ring-brand-900/50 flex-shrink-0">
                         {formData.profilePhoto ? (
                             <img src={formData.profilePhoto} alt="Profile" className="w-full h-full object-cover" />
                         ) : (
@@ -108,22 +109,23 @@ const Profile = () => {
                 </div>
 
                 {/* Global Ranking Status */}
-                <div className="bg-gradient-to-r from-brand-50 to-indigo-50 border border-brand-100 rounded-2xl p-6 mb-8 flex flex-col md:flex-row items-center justify-between shadow-sm">
+                {/* UI ENHANCEMENT — dark mode for ranking gradient section */}
+                <div className="bg-gradient-to-r from-brand-50 to-indigo-50 dark:from-brand-900/20 dark:to-indigo-900/20 border border-brand-100 dark:border-brand-800 rounded-2xl p-6 mb-8 flex flex-col md:flex-row items-center justify-between shadow-sm">
                     <div>
-                        <h4 className="font-bold text-brand-900 flex items-center gap-2 mb-1">
+                        <h4 className="font-bold text-brand-900 dark:text-brand-200 flex items-center gap-2 mb-1">
                             🏆 Global Resume Rank
                         </h4>
-                        <p className="text-sm font-medium text-brand-700 max-w-md block">
+                        <p className="text-sm font-medium text-brand-700 dark:text-brand-300 max-w-md block">
                             Your resume gets automatically evaluated against industry standards. Opt-in below to appear on the public leaderboard.
                         </p>
                     </div>
                     <div className="flex gap-4 mt-4 md:mt-0">
-                        <div className="bg-white px-4 py-2 rounded-xl border border-brand-200 shadow-sm text-center">
-                            <span className="block text-[10px] font-bold text-brand-500 uppercase tracking-widest">Score</span>
-                            <span className="text-xl font-black text-brand-800">{user.globalRankScore || 0}</span>
+                        <div className="bg-white dark:bg-slate-800 px-4 py-2 rounded-xl border border-brand-200 dark:border-brand-800 shadow-sm text-center">
+                            <span className="block text-[10px] font-bold text-brand-500 dark:text-brand-400 uppercase tracking-widest">Score</span>
+                            <span className="text-xl font-black text-brand-800 dark:text-brand-200">{user.globalRankScore || 0}</span>
                         </div>
-                        <div className="bg-white px-4 py-2 rounded-xl border border-brand-200 shadow-sm text-center">
-                            <span className="block text-[10px] font-bold text-brand-500 uppercase tracking-widest">Tier</span>
+                        <div className="bg-white dark:bg-slate-800 px-4 py-2 rounded-xl border border-brand-200 dark:border-brand-800 shadow-sm text-center">
+                            <span className="block text-[10px] font-bold text-brand-500 dark:text-brand-400 uppercase tracking-widest">Tier</span>
                             <span className={`text-xl font-black ${user.tier === 'Unranked' ? 'text-slate-400' : 'text-amber-500'}`}>{user.tier || 'Unranked'}</span>
                         </div>
                     </div>

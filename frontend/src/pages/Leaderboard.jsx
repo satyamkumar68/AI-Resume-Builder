@@ -29,14 +29,15 @@ const Leaderboard = () => {
         }
     };
 
+    /* UI ENHANCEMENT — upgraded tier colors with gradient backgrounds for premium tiers */
     const getTierColor = (tier) => {
         switch (tier) {
-            case 'Diamond': return 'text-cyan-500 bg-cyan-50 border-cyan-200';
-            case 'Platinum': return 'text-slate-600 bg-slate-100 border-slate-300';
-            case 'Gold': return 'text-yellow-600 bg-yellow-50 border-yellow-200';
-            case 'Silver': return 'text-gray-500 bg-gray-50 border-gray-200';
-            case 'Bronze': return 'text-orange-700 bg-orange-50 border-orange-200';
-            default: return 'text-slate-400 bg-slate-50 border-slate-100';
+            case 'Diamond': return 'text-cyan-600 dark:text-cyan-400 bg-gradient-to-r from-cyan-50 to-blue-50 dark:from-cyan-900/30 dark:to-blue-900/30 border-cyan-200 dark:border-cyan-700';
+            case 'Platinum': return 'text-slate-600 dark:text-slate-300 bg-gradient-to-r from-slate-100 to-gray-100 dark:from-slate-800 dark:to-gray-800 border-slate-300 dark:border-slate-600';
+            case 'Gold': return 'text-amber-700 dark:text-amber-400 bg-gradient-to-r from-amber-50 to-yellow-50 dark:from-amber-900/30 dark:to-yellow-900/30 border-amber-200 dark:border-amber-700';
+            case 'Silver': return 'text-gray-500 dark:text-gray-400 bg-gray-50 dark:bg-gray-800/50 border-gray-200 dark:border-gray-700';
+            case 'Bronze': return 'text-orange-700 dark:text-orange-400 bg-orange-50 dark:bg-orange-900/30 border-orange-200 dark:border-orange-700';
+            default: return 'text-slate-400 bg-slate-50 dark:bg-slate-800/50 border-slate-100 dark:border-slate-700';
         }
     };
 
@@ -64,9 +65,9 @@ const Leaderboard = () => {
                     <button
                         key={cat}
                         onClick={() => setCategory(cat)}
-                        className={`px-3 md:px-4 py-2 rounded-full text-xs md:text-sm font-bold transition-all shadow-sm whitespace-nowrap ${category === cat
-                            ? 'bg-brand-600 text-white border border-brand-600 shadow-md'
-                            : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 hover:border-slate-300 dark:bg-slate-900 dark:border-slate-800 dark:text-slate-300'
+                        className={`px-3 md:px-4 py-2 rounded-full text-xs md:text-sm font-bold transition-all shadow-sm whitespace-nowrap border active:scale-95 ${category === cat
+                            ? 'bg-brand-600 text-white border-brand-600 shadow-md'
+                            : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50 hover:border-slate-300 dark:bg-slate-900 dark:border-slate-800 dark:text-slate-300 dark:hover:bg-slate-800'
                             }`}
                     >
                         {cat}

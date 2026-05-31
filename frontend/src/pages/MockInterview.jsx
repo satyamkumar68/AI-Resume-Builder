@@ -320,7 +320,7 @@ const MockInterview = () => {
                 <button
                     onClick={handleStart}
                     disabled={loading}
-                    className={`w-full py-4 rounded-xl font-bold text-white transition-all transform active:scale-[0.98] flex items-center justify-center gap-2 ${loading ? 'bg-brand-400 cursor-not-allowed hidden-shadow' : 'bg-brand-600 hover:bg-brand-700 shadow-glow hover:shadow-lg'}`}
+                    className={`w-full py-4 rounded-xl font-bold text-white transition-all transform active:scale-[0.98] flex items-center justify-center gap-2 ${loading ? 'bg-brand-400 cursor-not-allowed shadow-none' : 'bg-brand-600 hover:bg-brand-700 shadow-glow hover:shadow-glow-lg'}`}
                 >
                     {loading ? 'Generating tailored questions...' : <><PlayCircle size={20} /> Start Interview</>}
                 </button>
@@ -524,7 +524,8 @@ const MockInterview = () => {
                     </button>
                 </div>
 
-                <div id="interview-scorecard" className="bg-white p-2">
+                {/* UI ENHANCEMENT — dark mode scorecard wrapper */}
+                <div id="interview-scorecard" className="bg-white dark:bg-slate-900 p-2 rounded-2xl">
                     <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-soft p-8 mb-8 text-center relative overflow-hidden">
                         <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-brand-500 to-indigo-600"></div>
                         <h2 className="text-3xl font-black text-slate-800 dark:text-gray-100 mb-2 mt-4">Interview Completed</h2>
@@ -533,12 +534,12 @@ const MockInterview = () => {
                         <div className="flex flex-col md:flex-row justify-center items-center gap-8">
                             <div className="text-center p-6 bg-brand-50 dark:bg-brand-900/20 rounded-2xl border border-brand-100 dark:border-brand-800 min-w-[200px] shadow-sm">
                                 <p className="text-sm font-bold text-brand-600 dark:text-brand-400 uppercase tracking-wider mb-2">Overall Score</p>
-                                <div className="text-6xl font-black text-slate-900 dark:text-gray-100">{averageScore}<span className="text-3xl text-slate-400 dark:text-slate-600">/100</span></div>
+                                <div className="text-6xl font-black text-slate-900 dark:text-slate-100">{averageScore}<span className="text-3xl text-slate-400 dark:text-slate-500">/100</span></div>
                             </div>
                             <div className="text-left space-y-3">
-                                <p className="flex items-center gap-2 text-gray-700 dark:text-gray-300"><CheckCircle className="text-green-500" size={20} /> Questions Completed: <span className="font-bold">{questions.length}</span></p>
-                                <p className="flex items-center gap-2 text-gray-700 dark:text-gray-300"><BarChart className="text-blue-500" size={20} /> Feedback Detail: <span className="font-bold">Sentence Clarity & Keywords</span></p>
-                                <p className="flex items-center gap-2 text-gray-700 dark:text-gray-300"><Timer className={stressMode ? "text-orange-500" : "text-gray-400"} size={20} /> Stress Mode: <span className="font-bold">{stressMode ? 'Enabled (90s)' : 'Disabled'}</span></p>
+                                <p className="flex items-center gap-2 text-slate-700 dark:text-slate-300"><CheckCircle className="text-green-500" size={20} /> Questions Completed: <span className="font-bold">{questions.length}</span></p>
+                                <p className="flex items-center gap-2 text-slate-700 dark:text-slate-300"><BarChart className="text-blue-500" size={20} /> Feedback Detail: <span className="font-bold">Sentence Clarity & Keywords</span></p>
+                                <p className="flex items-center gap-2 text-slate-700 dark:text-slate-300"><Timer className={stressMode ? "text-orange-500" : "text-slate-400"} size={20} /> Stress Mode: <span className="font-bold">{stressMode ? 'Enabled (90s)' : 'Disabled'}</span></p>
                             </div>
                         </div>
                     </div>
@@ -546,7 +547,7 @@ const MockInterview = () => {
                     <div className="space-y-6">
                         <h3 className="text-2xl font-bold text-slate-800 dark:text-gray-100">Q&A Feedback Analysis</h3>
                         {results.map((res, index) => (
-                            <div key={index} className="bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-2xl shadow-soft p-6 flex flex-col md:flex-row gap-6 hover:shadow-soft-lg transition-shadow">
+                            <div key={index} className="bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-2xl shadow-soft p-6 flex flex-col md:flex-row gap-6 hover:shadow-soft-lg transition-all duration-200 hover:-translate-y-0.5">
                                 <div className="md:w-2/3 space-y-4">
                                     <div>
                                         <span className="text-xs font-bold text-brand-600 dark:text-brand-400 bg-brand-50 dark:bg-brand-900/30 px-3 py-1.5 rounded-md uppercase tracking-wider mb-2 inline-block">Question {index + 1}</span>
@@ -560,13 +561,13 @@ const MockInterview = () => {
                                 <div className="md:w-1/3 border-t md:border-t-0 md:border-l border-slate-200 dark:border-slate-800 pt-4 md:pt-0 md:pl-6 flex flex-col justify-center space-y-4">
                                     <div>
                                         <span className="text-sm font-semibold text-gray-500 dark:text-gray-400">Score</span>
-                                        <div className="text-3xl font-bold text-gray-800 dark:text-gray-100 flex items-end gap-1">
-                                            {res.score} <span className="text-sm text-gray-400 font-normal mb-1">/ 100</span>
+                                        <div className="text-3xl font-bold text-slate-800 dark:text-slate-100 flex items-end gap-1">
+                                            {res.score} <span className="text-sm text-slate-400 font-normal mb-1">/ 100</span>
                                         </div>
                                     </div>
                                     <div>
-                                        <span className="text-sm font-semibold text-gray-500 dark:text-gray-400 block mb-1">AI Feedback</span>
-                                        <p className="text-sm text-gray-700 dark:text-gray-300">{res.feedback}</p>
+                                        <span className="text-sm font-semibold text-slate-500 dark:text-slate-400 block mb-1">AI Feedback</span>
+                                        <p className="text-sm text-slate-700 dark:text-slate-300">{res.feedback}</p>
                                     </div>
                                 </div>
                             </div>

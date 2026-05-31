@@ -108,7 +108,7 @@ const CoverLetter = () => {
                     <button
                         onClick={handleGenerate}
                         disabled={loading || !resumeText.trim() || !jobDescription.trim()}
-                        className={`w-full py-4 rounded-xl font-bold text-white transition-all transform active:scale-95 flex items-center justify-center gap-2 ${loading || !resumeText.trim() || !jobDescription.trim() ? 'bg-slate-300 cursor-not-allowed hidden-shadow text-slate-500' : 'bg-brand-600 hover:bg-brand-700 shadow-glow hover:shadow-lg'}`}
+                        className={`w-full py-4 rounded-xl font-bold text-white transition-all transform active:scale-95 flex items-center justify-center gap-2 ${loading || !resumeText.trim() || !jobDescription.trim() ? 'bg-slate-300 dark:bg-slate-700 cursor-not-allowed shadow-none text-slate-500 dark:text-slate-400' : 'bg-brand-600 hover:bg-brand-700 shadow-glow hover:shadow-glow-lg'}`}
                     >
                         {loading ? 'Crafting your perfect letter...' : '✨ Generate Cover Letter'}
                     </button>
@@ -137,7 +137,7 @@ const CoverLetter = () => {
 
                             <div
                                 id="cover-letter-preview"
-                                className="bg-white dark:bg-slate-800 p-10 flex-1 shadow-md border border-slate-200 dark:border-slate-700 overflow-y-auto whitespace-pre-wrap text-slate-800 dark:text-slate-100 leading-relaxed font-serif text-sm"
+                                className="bg-white dark:bg-slate-800 p-10 flex-1 shadow-md border border-slate-200 dark:border-slate-700 rounded-xl overflow-y-auto whitespace-pre-wrap text-slate-800 dark:text-slate-100 leading-relaxed font-serif text-sm"
                             >
                                 {coverLetter}
                             </div>

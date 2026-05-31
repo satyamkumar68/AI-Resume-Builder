@@ -17,11 +17,11 @@ const StatCard = ({ title, value, subValue, icon: Icon, colorClass, linkTo }) =>
         <motion.div
             whileHover={{ y: -4, scale: 1.01 }}
             whileTap={{ scale: 0.98 }}
-            className="bg-white dark:bg-slate-950 p-6 rounded-2xl shadow-soft border border-slate-100 dark:border-slate-800 flex items-start justify-between transition-shadow hover:shadow-soft-lg h-full"
+            className="bg-white dark:bg-slate-950 p-6 rounded-2xl shadow-soft border border-slate-100 dark:border-slate-800 flex items-start justify-between transition-all duration-200 hover:shadow-soft-lg hover:-translate-y-1 h-full"
         >
             <div>
-                <p className="text-gray-500 dark:text-gray-400 font-medium mb-1">{title}</p>
-                <h3 className="text-3xl font-bold text-gray-800 dark:text-gray-100">{value}</h3>
+                <p className="text-slate-500 dark:text-slate-400 font-medium mb-1">{title}</p>
+                <h3 className="text-3xl font-bold text-slate-800 dark:text-slate-100">{value}</h3>
                 {subValue && <p className="text-sm mt-2 font-medium text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-900/30 inline-block px-2 py-1 rounded">{subValue}</p>}
             </div>
             <div className={`p-4 rounded-xl ${colorClass}`}>
@@ -109,8 +109,12 @@ const Dashboard = () => {
 
     if (loading) {
         return (
+            // UI ENHANCEMENT — enriched loading spinner with pulse ring
             <div className="flex items-center justify-center min-h-[60vh]">
-                <div className="animate-spin rounded-full h-12 w-12 border-4 border-brand-500 border-t-transparent"></div>
+                <div className="relative">
+                    <div className="animate-spin rounded-full h-12 w-12 border-4 border-brand-500 border-t-transparent"></div>
+                    <div className="absolute inset-0 animate-ping rounded-full h-12 w-12 border-2 border-brand-300 opacity-30"></div>
+                </div>
             </div>
         );
     }
@@ -120,8 +124,8 @@ const Dashboard = () => {
             <Toaster position="top-right" />
             <header className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4">
                 <div>
-                    <h1 className="text-3xl font-bold text-gray-900 dark:text-white">Welcome back, {firstName}! 👋</h1>
-                    <p className="text-gray-600 dark:text-gray-400 mt-1">Here is your career preparation overview for this week.</p>
+                    <h1 className="text-3xl font-bold text-slate-900 dark:text-white">Welcome back, {firstName}! 👋</h1>
+                    <p className="text-slate-600 dark:text-slate-400 mt-1">Here is your career preparation overview for this week.</p>
                 </div>
                 <div className="flex gap-3 w-full sm:w-auto">
                     <label
@@ -179,7 +183,7 @@ const Dashboard = () => {
 
                 {/* Main Engagement Chart */}
                 <div className="lg:col-span-2 bg-white dark:bg-slate-950 p-6 rounded-2xl shadow-soft border border-slate-100 dark:border-slate-800 transition-all hover:shadow-soft-lg">
-                    <h2 className="text-lg font-bold text-gray-800 dark:text-gray-100 mb-6 flex items-center gap-2"><TrendingUp size={20} className="text-brand-600 dark:text-brand-400" /> Engagement Overview</h2>
+                    <h2 className="text-lg font-bold text-slate-800 dark:text-slate-100 mb-6 flex items-center gap-2"><TrendingUp size={20} className="text-brand-600 dark:text-brand-400" /> Engagement Overview</h2>
                     <div style={{ width: '100%', height: 300 }}>
                         {isMounted && (
                             <ResponsiveContainer width="100%" height="100%">
@@ -208,8 +212,8 @@ const Dashboard = () => {
 
                 {/* Skill Profile Radar */}
                 <div className="bg-white dark:bg-slate-950 p-6 rounded-2xl shadow-soft border border-slate-100 dark:border-slate-800 transition-all hover:shadow-soft-lg">
-                    <h2 className="text-lg font-bold text-gray-800 dark:text-gray-100 mb-2 flex items-center gap-2"><Award size={20} className="text-indigo-600 dark:text-indigo-400" /> Skill Gap Analysis</h2>
-                    <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">Based on your recent NLP evaluations.</p>
+                    <h2 className="text-lg font-bold text-slate-800 dark:text-slate-100 mb-2 flex items-center gap-2"><Award size={20} className="text-indigo-600 dark:text-indigo-400" /> Skill Gap Analysis</h2>
+                    <p className="text-sm text-slate-500 dark:text-slate-400 mb-4">Based on your recent NLP evaluations.</p>
                     <div style={{ width: '100%', height: 250 }}>
                         {isMounted && (
                             <ResponsiveContainer width="100%" height="100%">
@@ -227,7 +231,7 @@ const Dashboard = () => {
 
             {/* Recent Activity List */}
             <div className="bg-white dark:bg-slate-950 p-6 rounded-2xl shadow-soft border border-slate-100 dark:border-slate-800 transition-all hover:shadow-soft-lg">
-                <h2 className="text-lg font-bold text-gray-800 dark:text-gray-100 mb-6">Recent Activity</h2>
+                <h2 className="text-lg font-bold text-slate-800 dark:text-slate-100 mb-6">Recent Activity</h2>
                 <div className="space-y-4">
                     {dashboardData?.recentActivity && dashboardData.recentActivity.length > 0 ? (
                         dashboardData.recentActivity.map((activity, i) => {
@@ -249,20 +253,21 @@ const Dashboard = () => {
                             const IconComponent = icon;
 
                             return (
-                                <div key={i} className="flex gap-4 p-4 border border-slate-100 dark:border-slate-800 rounded-2xl hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors cursor-pointer group hover:shadow-sm">
+                                // UI ENHANCEMENT — activity card with left accent border
+                                <div key={i} className="flex gap-4 p-4 border border-slate-100 dark:border-slate-800 rounded-2xl hover:bg-slate-50 dark:hover:bg-slate-900 transition-all duration-200 cursor-pointer group hover:shadow-sm border-l-4 border-l-transparent hover:border-l-brand-500">
                                     <div className={`w-12 h-12 rounded-full ${bg} ${color} dark:bg-opacity-20 flex items-center justify-center flex-shrink-0`}>
                                         <IconComponent size={20} />
                                     </div>
                                     <div>
-                                        <h4 className="font-bold text-gray-800 dark:text-gray-200">{activity.title}</h4>
-                                        <p className="text-sm text-gray-500 dark:text-gray-400 mb-1 flex items-center gap-1"><Clock size={14} /> {activity.timeAgo}</p>
-                                        <p className="text-gray-700 dark:text-gray-300">{activity.desc}</p>
+                                        <h4 className="font-bold text-slate-800 dark:text-slate-200">{activity.title}</h4>
+                                        <p className="text-sm text-slate-500 dark:text-slate-400 mb-1 flex items-center gap-1"><Clock size={14} /> {activity.timeAgo}</p>
+                                        <p className="text-slate-700 dark:text-slate-300">{activity.desc}</p>
                                     </div>
                                 </div>
                             );
                         })
                     ) : (
-                        <p className="text-gray-500 dark:text-gray-400">No recent activity found. Start building your resume or take a mock interview!</p>
+                        <p className="text-slate-500 dark:text-slate-400">No recent activity found. Start building your resume or take a mock interview!</p>
                     )}
                 </div>
             </div>

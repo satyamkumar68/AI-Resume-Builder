@@ -27,15 +27,18 @@ const ProtectedRoute = ({ children }) => {
     return children;
 };
 
+/* UI ENHANCEMENT — sidebar item with left-edge active indicator bar */
 const SidebarItem = ({ to, icon: Icon, label }) => {
     const location = useLocation();
     const isActive = location.pathname === to;
     return (
         <Link
             to={to}
-            className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-colors font-medium ${isActive ? 'bg-brand-50 text-brand-600 dark:bg-brand-900/30 dark:text-brand-400' : 'text-slate-600 hover:bg-brand-50 hover:text-brand-600 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-200'}`}
+            className={`relative flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 font-medium group ${isActive ? 'bg-brand-50 text-brand-600 dark:bg-brand-900/30 dark:text-brand-400 shadow-sm' : 'text-slate-600 hover:bg-brand-50/70 hover:text-brand-600 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-200'}`}
         >
-            <Icon size={20} />
+            {/* UI ENHANCEMENT — active indicator bar */}
+            <div className={`absolute left-0 top-1/2 -translate-y-1/2 w-[3px] rounded-full transition-all duration-200 ${isActive ? 'h-6 bg-brand-600 dark:bg-brand-400' : 'h-0 bg-transparent'}`} />
+            <Icon size={20} className={`transition-transform duration-200 ${isActive ? '' : 'group-hover:scale-110'}`} />
             <span>{label}</span>
         </Link>
     );
@@ -45,7 +48,8 @@ const Sidebar = () => {
     const { logout, user } = useAuth();
     const { theme, toggleTheme } = useTheme();
     return (
-        <aside className="w-64 bg-white dark:bg-slate-950 border-r dark:border-slate-800 h-screen hidden md:flex flex-col">
+        // UI ENHANCEMENT — improved sidebar with subtle gradient bottom
+        <aside className="w-64 bg-white dark:bg-slate-950 border-r border-slate-200/80 dark:border-slate-800 h-screen hidden md:flex flex-col">
             <div className="p-6">
                 <h2 className="text-2xl font-black text-brand-600 dark:text-brand-400 tracking-tight">AI<span className="text-slate-900 dark:text-white">Ready</span></h2>
             </div>
@@ -196,6 +200,7 @@ const MobileBottomNav = () => {
             </AnimatePresence>
 
             {/* Bottom Tab Bar */}
+            {/* UI ENHANCEMENT — bottom nav with press animation and improved indicator */}
             <nav className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/80 dark:bg-slate-950/80 backdrop-blur-xl border-t border-slate-200 dark:border-slate-800 safe-bottom">
                 <div className="flex items-center justify-around px-2 py-1">
                     {primaryTabs.map(({ to, icon: Icon, label }) => {
@@ -204,12 +209,12 @@ const MobileBottomNav = () => {
                             <Link
                                 key={to}
                                 to={to}
-                                className={`flex flex-col items-center gap-0.5 px-3 py-2 rounded-xl transition-all min-w-[56px] ${isActive
+                                className={`flex flex-col items-center gap-0.5 px-3 py-2 rounded-xl transition-all duration-200 min-w-[56px] active:scale-90 ${isActive
                                     ? 'text-brand-600 dark:text-brand-400'
-                                    : 'text-slate-400 dark:text-slate-500 active:text-slate-600'
+                                    : 'text-slate-400 dark:text-slate-500'
                                     }`}
                             >
-                                <div className={`p-1 rounded-lg transition-colors ${isActive ? 'bg-brand-50 dark:bg-brand-900/30' : ''}`}>
+                                <div className={`p-1.5 rounded-xl transition-all duration-200 ${isActive ? 'bg-brand-50 dark:bg-brand-900/30 shadow-sm' : ''}`}>
                                     <Icon size={20} />
                                 </div>
                                 <span className="text-[10px] font-bold leading-none">{label}</span>
@@ -217,15 +222,15 @@ const MobileBottomNav = () => {
                         );
                     })}
 
-                    {/* More button */}
+                    {/* UI ENHANCEMENT — More button with matching press animation */}
                     <button
                         onClick={() => setShowMore(true)}
-                        className={`flex flex-col items-center gap-0.5 px-3 py-2 rounded-xl transition-all min-w-[56px] ${showMore
+                        className={`flex flex-col items-center gap-0.5 px-3 py-2 rounded-xl transition-all duration-200 min-w-[56px] active:scale-90 ${showMore
                             ? 'text-brand-600 dark:text-brand-400'
-                            : 'text-slate-400 dark:text-slate-500 active:text-slate-600'
+                            : 'text-slate-400 dark:text-slate-500'
                             }`}
                     >
-                        <div className="p-1">
+                        <div className={`p-1.5 rounded-xl transition-all duration-200 ${showMore ? 'bg-brand-50 dark:bg-brand-900/30 shadow-sm' : ''}`}>
                             <Menu size={20} />
                         </div>
                         <span className="text-[10px] font-bold leading-none">More</span>

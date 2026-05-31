@@ -44,19 +44,22 @@ const Register = () => {
     };
 
     return (
-        <div className="min-h-screen bg-slate-50 flex flex-col justify-center py-12 sm:px-6 lg:px-8 font-sans relative overflow-hidden">
-            <div className="absolute inset-0 bg-brand-50 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-30 z-0 pointer-events-none"></div>
+        // UI ENHANCEMENT — dark mode support for register page
+        <div className="min-h-screen bg-slate-50 dark:bg-slate-900 flex flex-col justify-center py-12 sm:px-6 lg:px-8 font-sans relative overflow-hidden">
+            <div className="absolute inset-0 bg-brand-50 dark:bg-slate-900 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-30 dark:opacity-10 z-0 pointer-events-none"></div>
 
-            <div className="absolute top-20 right-0 w-72 h-72 bg-brand-300 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob"></div>
-            <div className="absolute top-40 left-20 w-72 h-72 bg-purple-300 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-2000"></div>
+            {/* UI ENHANCEMENT — dark mode blob colors */}
+            <div className="absolute top-20 right-0 w-72 h-72 bg-brand-300 dark:bg-brand-800 rounded-full mix-blend-multiply dark:mix-blend-screen filter blur-3xl opacity-30 dark:opacity-20 animate-blob"></div>
+            <div className="absolute top-40 left-20 w-72 h-72 bg-purple-300 dark:bg-purple-800 rounded-full mix-blend-multiply dark:mix-blend-screen filter blur-3xl opacity-30 dark:opacity-20 animate-blob animation-delay-2000"></div>
 
             <div className="sm:mx-auto sm:w-full sm:max-w-md relative z-10 text-center">
-                <h2 className="text-4xl font-black text-brand-600 tracking-tight mb-2">AI<span className="text-slate-900">Ready</span></h2>
-                <h2 className="text-xl font-bold text-slate-700">Create your free account</h2>
+                <h2 className="text-4xl font-black text-brand-600 dark:text-brand-400 tracking-tight mb-2">AI<span className="text-slate-900 dark:text-white">Ready</span></h2>
+                <h2 className="text-xl font-bold text-slate-700 dark:text-slate-300">Create your free account</h2>
             </div>
 
             <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md relative z-10">
-                <div className="bg-white/80 backdrop-blur-xl py-8 px-4 shadow-2xl shadow-brand-900/10 sm:rounded-2xl sm:px-10 border border-white/50">
+                {/* UI ENHANCEMENT — dark mode form card */}
+                <div className="bg-white/80 dark:bg-slate-800/80 backdrop-blur-xl py-8 px-4 shadow-2xl shadow-brand-900/10 dark:shadow-black/30 sm:rounded-2xl sm:px-10 border border-white/50 dark:border-slate-700/50">
                     <form className="space-y-4" onSubmit={handleSubmit}>
                         {error && (
                             <div className="bg-red-50 text-red-600 border border-red-100 rounded-xl p-3 text-sm font-bold text-center shadow-sm">
@@ -65,7 +68,7 @@ const Register = () => {
                         )}
 
                         <div>
-                            <label className="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-1.5">Full Name</label>
+                            <label className="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-1.5">Full Name</label>
                             <div className="relative rounded-xl shadow-sm">
                                 <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                                     <User className="h-5 w-5 text-slate-400" />
@@ -73,7 +76,7 @@ const Register = () => {
                                 <input
                                     type="text"
                                     required
-                                    className="block w-full pl-10 pr-3 py-3 border border-slate-200 rounded-xl bg-white/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm font-bold text-slate-800 transition-all placeholder:text-slate-400 placeholder:font-medium"
+                                    className="block w-full pl-10 pr-3 py-3 border border-slate-200 dark:border-slate-600 rounded-xl bg-white/50 dark:bg-slate-900/50 focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm font-bold text-slate-800 dark:text-slate-100 transition-all placeholder:text-slate-400 dark:placeholder:text-slate-500 placeholder:font-medium"
                                     placeholder="Satyam Kumar"
                                     value={name}
                                     onChange={(e) => setName(e.target.value)}
@@ -82,7 +85,7 @@ const Register = () => {
                         </div>
 
                         <div>
-                            <label className="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-1.5">Email Address</label>
+                            <label className="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-1.5">Email Address</label>
                             <div className="relative rounded-xl shadow-sm">
                                 <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                                     <Mail className="h-5 w-5 text-slate-400" />
@@ -90,7 +93,7 @@ const Register = () => {
                                 <input
                                     type="email"
                                     required
-                                    className="block w-full pl-10 pr-3 py-3 border border-slate-200 rounded-xl bg-white/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm font-bold text-slate-800 transition-all placeholder:text-slate-400 placeholder:font-medium"
+                                    className="block w-full pl-10 pr-3 py-3 border border-slate-200 dark:border-slate-600 rounded-xl bg-white/50 dark:bg-slate-900/50 focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm font-bold text-slate-800 dark:text-slate-100 transition-all placeholder:text-slate-400 dark:placeholder:text-slate-500 placeholder:font-medium"
                                     placeholder="you@example.com"
                                     value={email}
                                     onChange={(e) => setEmail(e.target.value)}
@@ -99,7 +102,7 @@ const Register = () => {
                         </div>
 
                         <div>
-                            <label className="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-1.5">Password</label>
+                            <label className="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-1.5">Password</label>
                             <div className="relative rounded-xl shadow-sm">
                                 <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                                     <Lock className="h-5 w-5 text-slate-400" />
@@ -107,7 +110,7 @@ const Register = () => {
                                 <input
                                     type={showPassword ? "text" : "password"}
                                     required
-                                    className="block w-full pl-10 pr-10 py-3 border border-slate-200 rounded-xl bg-white/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm font-bold text-slate-800 transition-all placeholder:text-slate-400 placeholder:font-medium"
+                                    className="block w-full pl-10 pr-10 py-3 border border-slate-200 dark:border-slate-600 rounded-xl bg-white/50 dark:bg-slate-900/50 focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm font-bold text-slate-800 dark:text-slate-100 transition-all placeholder:text-slate-400 dark:placeholder:text-slate-500 placeholder:font-medium"
                                     placeholder="••••••••"
                                     value={password}
                                     onChange={(e) => setPassword(e.target.value)}
@@ -123,7 +126,7 @@ const Register = () => {
                         </div>
 
                         <div>
-                            <label className="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-1.5">Confirm Password</label>
+                            <label className="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-1.5">Confirm Password</label>
                             <div className="relative rounded-xl shadow-sm">
                                 <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                                     <Lock className="h-5 w-5 text-slate-400" />
@@ -131,7 +134,7 @@ const Register = () => {
                                 <input
                                     type={showConfirmPassword ? "text" : "password"}
                                     required
-                                    className="block w-full pl-10 pr-10 py-3 border border-slate-200 rounded-xl bg-white/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm font-bold text-slate-800 transition-all placeholder:text-slate-400 placeholder:font-medium"
+                                    className="block w-full pl-10 pr-10 py-3 border border-slate-200 dark:border-slate-600 rounded-xl bg-white/50 dark:bg-slate-900/50 focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm font-bold text-slate-800 dark:text-slate-100 transition-all placeholder:text-slate-400 dark:placeholder:text-slate-500 placeholder:font-medium"
                                     placeholder="••••••••"
                                     value={confirmPassword}
                                     onChange={(e) => setConfirmPassword(e.target.value)}
@@ -158,9 +161,10 @@ const Register = () => {
                         </div>
                     </form>
 
+                    {/* UI ENHANCEMENT — dark mode sign-in link */}
                     <div className="mt-6 text-center text-sm">
-                        <span className="text-slate-500 font-medium">Already have an account? </span>
-                        <Link to="/login" className="font-bold text-brand-600 hover:text-brand-500">Sign in instead</Link>
+                        <span className="text-slate-500 dark:text-slate-400 font-medium">Already have an account? </span>
+                        <Link to="/login" className="font-bold text-brand-600 dark:text-brand-400 hover:text-brand-500 transition-colors">Sign in instead</Link>
                     </div>
                 </div>
             </div>

@@ -1,10 +1,10 @@
-# 🧠 AI Resume Builder
+# AI Resume Builder
 
-A full-stack AI-powered resume platform that helps job seekers create professional resumes, analyze job fit, practice mock interviews, track applications, and generate cover letters — all in one place.
+Edit a resume with a live preview, compare it with a job description and practice interview questions. Track applications and draft cover letters in the same workspace.
 
----
+[Quick start](#getting-started) · [Architecture](#architecture) · [API](#api-overview) · [Deployment](#deployment)
 
-## ✨ Features
+## Features
 
 - **📄 Resume Builder** — Build and customize professional resumes with a live editor
 - **🔍 Resume Analyzer** — Upload your resume and a job description to get an AI-powered match score, keyword analysis, and improvement suggestions
@@ -17,7 +17,7 @@ A full-stack AI-powered resume platform that helps job seekers create profession
 
 ---
 
-## 🏗️ Architecture
+## Architecture
 
 The project is organized as a **monorepo** with three independent services:
 
@@ -32,7 +32,7 @@ AI-Resume-Builder/
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 | Layer | Technology |
 |---|---|
@@ -43,7 +43,7 @@ AI-Resume-Builder/
 
 ---
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 
@@ -148,7 +148,7 @@ The app runs at `http://localhost:3000`
 
 ---
 
-## ☁️ Deployment
+## Deployment
 
 This project includes a `render.yaml` for **one-click deployment** to [Render](https://render.com).
 
@@ -180,7 +180,7 @@ REACT_APP_PYTHON_API_URL=https://ai-resume-nlp.onrender.com
 
 ---
 
-## 📡 API Overview
+## API Overview
 
 ### Backend (Node.js — `/api`)
 
@@ -204,7 +204,7 @@ REACT_APP_PYTHON_API_URL=https://ai-resume-nlp.onrender.com
 
 ---
 
-## 🗄️ Database Models
+## Database Models
 
 - **User** — Authentication, profile, public link
 - **Resume** — Resume content and metadata
@@ -213,7 +213,7 @@ REACT_APP_PYTHON_API_URL=https://ai-resume-nlp.onrender.com
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 frontend/src/
@@ -253,7 +253,7 @@ ai-engine/
 
 ---
 
-## 🤝 Contributing
+## Contributing
 
 Contributions are welcome!
 
@@ -265,13 +265,13 @@ Contributions are welcome!
 
 ---
 
-## 📄 License
+## License
 
 This project is open source and available under the [MIT License](LICENSE).
 
 ---
 
-## 👤 Author
+## Author
 
 **Satyam Kumar**
 - GitHub: [@satyamkumar68](https://github.com/satyamkumar68)

@@ -51,3 +51,14 @@ After installing dependencies, run each command in its own terminal from the ind
 Open [the local editor](http://localhost:3000). Check account creation and resume persistence before testing AI features. If only analysis fails, compare the shared keys and verify the model provider configuration.
 
 **Build check** — In `frontend`, run `npm run build` to compile the production UI. This check runs independently of the database and model providers.
+
+## API map
+
+| Request | Code |
+| --- | --- |
+| `POST /api/auth/login` | [Account routes](backend/routes/authRoutes.js) |
+| `GET /api/resume` and `POST /api/resume` | [Resume routes](backend/routes/resumeRoutes.js) |
+| `GET /api/user/dashboard-stats` | [Dashboard analytics](backend/routes/analyticsRoutes.js) |
+| `POST /analyze_resume`, `POST /generate_questions`, `POST /evaluate_answer` | [FastAPI handlers](ai-engine/main.py) |
+
+[GitHub Actions](https://github.com/satyamkumar68/AI-Resume-Builder/actions/workflows/build.yml) checks server syntax and compiles the React app. Provider responses and authenticated requests need a configured local environment.
